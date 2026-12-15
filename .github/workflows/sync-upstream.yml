@@ -38,9 +38,19 @@ jobs:
           git fetch upstream main
           before=$(git rev-parse HEAD)
           if ! git merge --no-edit upstream/main; then
-            echo "::error::Merge conflict with upstream main; extended and the site are left unchanged."
-            git diff --name-only --diff-filter=U
-            exit 1
+            # The fork deletes the Algolia search bar (search is off on this copy);
+            # upstream edits to it are dropped. Any other conflict stops the sync.
+            for f in $(git diff --name-only --diff-filter=U); do
+              case "$f" in
+                src/theme/SearchBar/*) git rm -q "$f" ;;
+              esac
+            done
+            if [ -n "$(git diff --name-only --diff-filter=U)" ]; then
+              echo "::error::Merge conflict with upstream main; extended and the site are left unchanged."
+              git diff --name-only --diff-filter=U
+              exit 1
+            fi
+            git commit --no-edit
           fi
           if [ "$(git rev-parse HEAD)" = "$before" ]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
