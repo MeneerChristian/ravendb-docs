@@ -8,6 +8,12 @@
         transition: none !important;
         scroll-behavior: auto !important;
     }
+
+    /* Docusaurus sets a collapsible list back to height: auto only when its height transition ends,
+       so without one an opened category keeps its first height and clips a nested category opened later */
+    .menu__list {
+        transition: height 1ms !important;
+    }
 }
 
 /* Prevent body scroll when drawer is open */
