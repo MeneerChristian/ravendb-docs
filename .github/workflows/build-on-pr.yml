@@ -24,6 +24,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The skill production serves (see deploy.ps1).
+      - name: Install the latest agent skill
+        run: npm install --no-save --no-audit --fund false github:ravendb/skills#main
+
       - name: Lint
         run: npm run lint
 
@@ -37,7 +41,7 @@ jobs:
         run: npm test
 
       - name: Build Docusaurus & Check Internal Links
-        run: npx cross-env DOCUSAURUS_VERSIONS='6.2, 7.1, current' DOCUSAURUS_STRICT=true DOCUSAURUS_STRICT_SEO=true npm run build
+        run: npx cross-env DOCUSAURUS_VERSIONS='6.2, current' DOCUSAURUS_STRICT=true DOCUSAURUS_STRICT_SEO=true npm run build
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4

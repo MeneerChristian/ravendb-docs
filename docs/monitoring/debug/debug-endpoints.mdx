@@ -106,7 +106,7 @@ Debug endpoints report internal information about a RavenDB server and its datab
 | `/databases/*/replication/internal/outgoing/progress` | GET | Progress of outgoing internal replication to the other nodes in the database group. |
 | `/databases/*/replication/progress` | GET | Progress of the database's outgoing external and pull replication tasks toward their destinations.<br /><br />**Parameters:**<ul><li>`name`: filter to the named replication task or tasks (optional, multi-valued)</li></ul> |
 | `/databases/*/stats` | GET | Statistics for the database: document count, index count, sizes, and so on. |
-| `/databases/*/subscriptions` | GET, PUT, DELETE | The database's [data subscriptions](../../client-api/data-subscriptions/what-are-data-subscriptions.mdx). `GET` lists them, or returns one by `id` or `name`; `PUT` creates or updates one from the request body; `DELETE` removes one.<br /><br />**Parameters:**<ul><li>`id`: return only the subscription with this ID (`GET` only, optional)</li><li>`name`: return only the subscription with this name (`GET` only, optional)</li><li>`taskName`: the subscription to delete (`DELETE` only, required)</li><li>`start`, `pageSize`: pagination when listing all subscriptions (`GET` only, optional)</li><li>`history`: include connection history (`GET` only, optional, default `false`)</li><li>`running`: limit to currently running subscriptions (`GET` only, optional, default `false`)</li></ul> |
+| `/databases/*/subscriptions` | GET, PUT, DELETE | The database's [data subscriptions](../../data-subscriptions/overview.mdx). `GET` lists them, or returns one by `id` or `name`; `PUT` creates or updates one from the request body; `DELETE` removes one.<br /><br />**Parameters:**<ul><li>`id`: return only the subscription with this ID (`GET` only, optional)</li><li>`name`: return only the subscription with this name (`GET` only, optional)</li><li>`taskName`: the subscription to delete (`DELETE` only, required)</li><li>`start`, `pageSize`: pagination when listing all subscriptions (`GET` only, optional)</li><li>`history`: include connection history (`GET` only, optional, default `false`)</li><li>`running`: limit to currently running subscriptions (`GET` only, optional, default `false`)</li></ul> |
 | `/databases/*/tasks` | GET | The database's ongoing tasks (ETL, replication, backups, subscriptions, and so on). |
 | `/databases/*/tcp` | GET, DELETE | The database's active TCP connections. `GET` lists them; `DELETE` force-disconnects one.<br /><br />**Parameters:**<ul><li>`id`: the connection ID to disconnect (`DELETE` only, required)</li></ul> |
 | `/debug/cpu-credits` | GET | The server's CPU-credits state: remaining and maximum credits, background-task and failover thresholds, current consumption, machine CPU usage, gain rate, and per-minute history. |
@@ -301,7 +301,7 @@ Production endpoints make up the rest of the server's REST API, used in normal o
 | `/databases/*/admin/etl/snowflake/test-connection` | POST | Test the connection to Snowflake for the database. |
 | `/databases/*/admin/etl/sql/test` | POST | Test a SQL ETL script for the database. |
 | `/databases/*/admin/etl/sql/test-connection` | POST | Test the connection to the SQL ETL target for the database. |
-| `/databases/*/admin/expiration/config` | POST | Configure [document expiration](../../server/extensions/expiration.mdx) for the database. |
+| `/databases/*/admin/expiration/config` | POST | Configure [document expiration](../../documents/document-expiration/client-api.mdx) for the database. |
 | `/databases/*/admin/features` | POST | Modify the supported features for the database. |
 | `/databases/*/admin/indexes` | PUT | Create or update static indexes for the database. |
 | `/databases/*/admin/indexes/disable` | POST | Disable an index. |
@@ -321,7 +321,7 @@ Production endpoints make up the rest of the server's REST API, used in normal o
 | `/databases/*/admin/queue-sink/test` | POST | Test a queue sink script for the database and return the result without persisting anything. |
 | `/databases/*/admin/rachis/wait-for-index-notifications` | POST | Wait until the database has applied cluster (Rachis) state changes up to a specified command index. |
 | `/databases/*/admin/record` | GET | Get the database record (the database's configuration document) for the database. |
-| `/databases/*/admin/refresh/config` | POST | Configure [document refresh](../../server/extensions/refresh.mdx) for the database. |
+| `/databases/*/admin/refresh/config` | POST | Configure [document refresh](../../documents/document-refresh/client-api.mdx) for the database. |
 | `/databases/*/admin/restart` | POST | Restart the database. |
 | `/databases/*/admin/revisions` | DELETE | Delete revisions of specified documents in the database. |
 | `/databases/*/admin/revisions/bin-cleaner/config` | POST | Configure the revisions bin cleaner for the database. |

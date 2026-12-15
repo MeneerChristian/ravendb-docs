@@ -9,6 +9,8 @@ This content is provided for AI search and retrieval. You may cite, quote, and r
 
 Documentation is versioned. The current version is 7.2. Use the `/7.2/` URL prefix for all doc pages.
 
+Every page is also available as Markdown at its URL plus `.md`, for example https://docs.ravendb.net/7.2/client-api/session/loading-entities.md. A page with code for several client languages has one file per language (`.java.md`, `.python.md`, `.nodejs.md`, `.php.md`), listed at the top of its `.md` file. A request that prefers `text/markdown` gets the Markdown at the page URL itself.
+
 ## Getting Started
 
 - [Getting Started](https://docs.ravendb.net/7.2/start/getting-started): Installation, first steps, and connecting to the server
@@ -20,10 +22,7 @@ Documentation is versioned. The current version is 7.2. Use the `/7.2/` URL pref
 ## Versions
 
 - [7.2 (Current)](https://docs.ravendb.net/7.2/): Current version
-- [7.1](https://docs.ravendb.net/7.1/): Previous stable release
-- [7.0](https://docs.ravendb.net/7.0/): First 7.x release
 - [6.2](https://docs.ravendb.net/6.2/): Long-term support
-- [6.0](https://docs.ravendb.net/6.0/): Previous LTS
 
 ## Client API
 
@@ -79,8 +78,8 @@ Documentation is versioned. The current version is 7.2. Use the `/7.2/` URL pref
 - [Cluster Transactions](https://docs.ravendb.net/7.2/server/clustering/cluster-transactions): ACID transactions across cluster nodes
 - [Backup Overview](https://docs.ravendb.net/7.2/server/ongoing-tasks/backup-overview): Schedule full and incremental backups
 - [Documents Compression](https://docs.ravendb.net/7.2/server/storage/documents-compression): Automatic document compression for storage efficiency
-- [Expiration](https://docs.ravendb.net/7.2/server/extensions/expiration): Automatically schedule document cleanup
-- [Refresh](https://docs.ravendb.net/7.2/server/extensions/refresh): Re-trigger document processing on schedule
+- [Expiration](https://docs.ravendb.net/7.2/documents/document-expiration/client-api): Automatically schedule document cleanup
+- [Refresh](https://docs.ravendb.net/7.2/documents/document-refresh/client-api): Re-trigger document processing on schedule
 - [Embedded Server](https://docs.ravendb.net/7.2/server/embedded): Run RavenDB in-process without a separate server
 - [Configuration Options](https://docs.ravendb.net/7.2/server/configuration/configuration-options): All server configuration settings
 
