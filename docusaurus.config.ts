@@ -10,11 +10,6 @@ const { CURRENT_VERSION, ACTIVE_VERSIONS, LEGACY_VERSIONS } = require("./scripts
     ACTIVE_VERSIONS: string[];
     LEGACY_VERSIONS: string[];
 };
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const { ALGOLIA_APP_ID, ALGOLIA_INDEX_NAME } = require("./scripts/lib/algolia.js") as {
-    ALGOLIA_APP_ID: string;
-    ALGOLIA_INDEX_NAME: string;
-};
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
@@ -90,8 +85,8 @@ const config: Config = {
         latestVersion: CURRENT_VERSION,
     },
 
-    url: "https://docs.ravendb.net/",
-    baseUrl: "/",
+    url: "https://meneerchristian.github.io",
+    baseUrl: "/ravendb-docs/",
 
     // .generated/static holds the agent skill, copied there from the @ravendb/skills dependency
     // by agent-hint-plugin.
@@ -120,7 +115,7 @@ const config: Config = {
                         ...legacyVersionsAsNoIndex,
                     },
                     onlyIncludeVersions: getOnlyIncludeVersions(),
-                    editUrl: "https://github.com/ravendb/docs/edit/main/",
+                    editUrl: "https://github.com/MeneerChristian/ravendb-docs/edit/extended/",
                 },
                 blog: false,
                 theme: {
@@ -131,9 +126,6 @@ const config: Config = {
                     changefreq: null,
                     priority: null,
                     ignorePatterns: [...ACTIVE_VERSIONS, ...LEGACY_VERSIONS].map((v) => `/${v}/**`),
-                },
-                googleTagManager: {
-                    containerId: "GTM-TDH4JWF2",
                 },
             } satisfies Preset.Options,
         ],
@@ -148,7 +140,7 @@ const config: Config = {
                 path: "cloud",
                 routeBasePath: "cloud",
                 sidebarPath: require.resolve("./sidebarsCloud.js"),
-                editUrl: "https://github.com/ravendb/docs/edit/main",
+                editUrl: "https://github.com/MeneerChristian/ravendb-docs/edit/extended",
             },
         ],
         [
@@ -181,7 +173,7 @@ const config: Config = {
                 path: "quill",
                 routeBasePath: "quill",
                 sidebarPath: require.resolve("./sidebarsQuill.js"),
-                editUrl: "https://github.com/ravendb/docs/edit/main",
+                editUrl: "https://github.com/MeneerChristian/ravendb-docs/edit/extended",
             },
         ],
         [
@@ -241,7 +233,7 @@ const config: Config = {
             tagName: "link",
             attributes: {
                 rel: "preload",
-                href: "/css/fonts/Inter[wght].woff2",
+                href: "/ravendb-docs/css/fonts/Inter[wght].woff2",
                 as: "font",
                 type: "font/woff2",
                 crossorigin: "anonymous",
@@ -251,7 +243,7 @@ const config: Config = {
             tagName: "link",
             attributes: {
                 rel: "preload",
-                href: "/css/fonts/JetBrainsMono[wght].woff2",
+                href: "/ravendb-docs/css/fonts/JetBrainsMono[wght].woff2",
                 as: "font",
                 type: "font/woff2",
                 crossorigin: "anonymous",
@@ -440,30 +432,11 @@ const config: Config = {
             darkTheme: prismThemes.dracula,
             additionalLanguages: ["csharp", "java", "php", "bash"],
         },
-        algolia: {
-            // The application ID provided by Algolia
-            appId: ALGOLIA_APP_ID,
-
-            // Public API key: it is safe to commit it
-            apiKey: "a97a73adcd8ac27ce741f4f663e9f554",
-
-            indexName: ALGOLIA_INDEX_NAME,
-
-            contextualSearch: true,
-
-            // Optional: Specify domains where the navigation should occur through window.location instead on history.push. Useful when our Algolia config crawls multiple documentation sites and we want to navigate with window.location.href to them.
-            externalUrlRegex: "external\\.com|domain\\.com",
-
-            // Optional: Replace parts of the item URLs from Algolia. Useful when using the same search index for multiple deployments using a different baseUrl. You can use regexp or string in the `from` param. For example: localhost:3000 vs myCompany.com/docs
-            replaceSearchResultPathname: {
-                from: "/docs/", // or as RegExp: /\/docs\//
-                to: "/",
-            },
-
-            // Optional: path for search page that enabled by default (`false` to disable it)
-            searchPagePath: "search",
-
-            insights: false,
+        announcementBar: {
+            id: "unofficial-copy",
+            content:
+                'Unofficial copy of the RavenDB docs with extra pages for the client API (maintained by Christian Santing). Official docs: <a href="https://docs.ravendb.net">docs.ravendb.net</a>. Search is off on this copy.',
+            isCloseable: false,
         },
     } satisfies Preset.ThemeConfig,
 };
