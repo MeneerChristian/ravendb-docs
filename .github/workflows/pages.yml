@@ -34,6 +34,9 @@ jobs:
 
       - run: npm ci
 
+      - name: Take What's New from docs.ravendb.net
+        run: node scripts/fork-whats-new.mjs
+
       - name: Build (current version only)
         run: npm run build:current
 
